@@ -1,4 +1,3 @@
-import allure
 from typing import Callable, Dict, Optional
 
 from src.main.api.foundation.endpoint import Endpoint
