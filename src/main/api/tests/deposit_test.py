@@ -1,6 +1,8 @@
 import allure
 import pytest
 
+from src.main.api.foundation.asserts import Asserts
+
 
 @pytest.mark.api
 class TestDeposit:
@@ -13,7 +15,9 @@ class TestDeposit:
 
         assert response.balance == 1000
         assert response.id == user_with_account.user_account.id
-        deposit_transaction_assert()
+
+        txn = deposit_transaction_assert()
+        Asserts.transaction(txn).type_is("deposit").amount_is(deposit_request_valid.amount).to_account_id_is(user_with_account.user_account.id)
 
     @pytest.mark.parametrize(
         "amount",

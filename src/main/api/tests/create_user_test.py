@@ -32,6 +32,6 @@ class TestCreateUser:
     @pytest.mark.parametrize("password",wrong_passwords)
     @allure.title("Ошибка создания пользователя: неверный пароль")
     def test_create_user_invalid_password(self, password, api_manager):
-        create_user_request = CreateUserRequest(username="Max2141", password=password, role=UserRole.USER)
+        create_user_request = CreateUserRequest(username="ButerBrodsky0", password=password, role=UserRole.USER)
 
         api_manager.admin_steps.create_invalid_user(create_user_request)
