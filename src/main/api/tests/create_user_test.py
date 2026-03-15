@@ -1,7 +1,7 @@
 import pytest
 
 from src.main.api.generators.model_generator import RandomModelGenerator
-from src.main.api.models.create_user_request import CreateUserRequest
+from src.main.api.models.request_dto.create_user_request import CreateUserRequest
 
 @pytest.mark.api
 class TestCreateUser:

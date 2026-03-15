@@ -2,21 +2,21 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional, Type
 
-from src.main.api.models.transaction_history_response import TransactionHistoryResponse
-from src.main.api.models.credit_application_request import CreditApplicationRequest
-from src.main.api.models.credit_application_response import CreditApplicationResponse
-from src.main.api.models.credit_repay_request import CreditRepayRequest
-from src.main.api.models.credit_repay_response import CreditRepayResponse
-from src.main.api.models.deposit_request import DepositRequest
-from src.main.api.models.deposit_response import DepositResponse
-from src.main.api.models.transfer_deposit_request import TransferDepositRequest
-from src.main.api.models.transfer_deposit_response import TransferDepositResponse
+from src.main.api.models.response_dto.transaction_history_response import TransactionHistoryResponse
+from src.main.api.models.request_dto.credit_application_request import CreditApplicationRequest
+from src.main.api.models.response_dto.credit_application_response import CreditApplicationResponse
+from src.main.api.models.request_dto.credit_repay_request import CreditRepayRequest
+from src.main.api.models.response_dto.credit_repay_response import CreditRepayResponse
+from src.main.api.models.request_dto.deposit_request import DepositRequest
+from src.main.api.models.response_dto.deposit_response import DepositResponse
+from src.main.api.models.request_dto.transfer_deposit_request import TransferDepositRequest
+from src.main.api.models.response_dto.transfer_deposit_response import TransferDepositResponse
 from src.main.api.models.base_model import BaseModel
-from src.main.api.models.create_account_response import CreateAccountResponse
-from src.main.api.models.create_user_request import CreateUserRequest
-from src.main.api.models.create_user_response import CreateUserResponse
-from src.main.api.models.login_user_request import LoginUserRequest
-from src.main.api.models.login_user_response import LoginUserResponse
+from src.main.api.models.response_dto.create_account_response import CreateAccountResponse
+from src.main.api.models.request_dto.create_user_request import CreateUserRequest
+from src.main.api.models.response_dto.create_user_response import CreateUserResponse
+from src.main.api.models.request_dto.login_user_request import LoginUserRequest
+from src.main.api.models.response_dto.login_user_response import LoginUserResponse
 
 
 @dataclass

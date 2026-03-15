@@ -3,8 +3,8 @@ from typing import Any, List
 
 import pytest
 
-from src.main.api.classes.api_manager import ApiManager
-from src.main.api.models.create_user_response import CreateUserResponse
+from src.main.api.managers.api_manager import ApiManager
+from src.main.api.models.response_dto.create_user_response import CreateUserResponse
 
 @pytest.fixture
 def created_obj():

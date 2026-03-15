@@ -2,8 +2,8 @@ from typing import Callable
 
 import pytest
 
-from src.main.api.models.credit_application_request import CreditApplicationRequest
-from src.main.api.models.credit_repay_request import CreditRepayRequest
+from src.main.api.models.request_dto.credit_application_request import CreditApplicationRequest
+from src.main.api.models.request_dto.credit_repay_request import CreditRepayRequest
 
 
 @pytest.fixture

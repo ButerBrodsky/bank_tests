@@ -1,5 +1,5 @@
 import pytest
-from src.main.api.models.login_user_request import LoginUserRequest
+from src.main.api.models.request_dto.login_user_request import LoginUserRequest
 
 @pytest.mark.api
 class TestUserLogin:

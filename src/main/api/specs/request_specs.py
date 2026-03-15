@@ -2,8 +2,8 @@ import requests
 
 from src.main.api.configs.config import Config
 from src.main.api.foundation.endpoint import Endpoint
-from src.main.api.models.login_user_request import LoginUserRequest
-from src.main.api.models.login_user_response import LoginUserResponse
+from src.main.api.models.request_dto.login_user_request import LoginUserRequest
+from src.main.api.models.response_dto.login_user_response import LoginUserResponse
 
 
 class RequestSpecs:

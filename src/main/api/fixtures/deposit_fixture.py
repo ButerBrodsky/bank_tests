@@ -2,7 +2,7 @@ from typing import Callable
 
 import pytest
 
-from src.main.api.models.deposit_request import DepositRequest
+from src.main.api.models.request_dto.deposit_request import DepositRequest
 
 
 @pytest.fixture
