@@ -2,7 +2,7 @@ from typing import Callable
 
 import pytest
 
-from src.main.api.models.dataclass.transfer_context import TransferContext
+from src.main.api.models.contexts.transfer_context import TransferContext
 from src.main.api.models.request_dto.transfer_deposit_request import TransferDepositRequest
 
 

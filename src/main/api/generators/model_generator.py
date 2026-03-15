@@ -32,9 +32,6 @@ class RandomModelGenerator:
                 value = RandomModelGenerator._generate_value(actual_type)
 
             init_data[field_name] = value
-
-        # Default user role for generated CreateUserRequest instances:
-        # keep tests from creating admin accounts automatically.
         if cls is CreateUserRequest and "role" in init_data:
             init_data["role"] = UserRole.USER
 

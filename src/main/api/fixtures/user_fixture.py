@@ -2,9 +2,9 @@ from typing import Callable, Tuple
 
 import pytest
 
-from src.main.api.models.dataclass.user_with_credit import UserWithCredit
-from src.main.api.models.dataclass.user_with_credit_role import UserWithAccount
-from src.main.api.models.dataclass.user_with_two_account import UserWithTwoAccount
+from src.main.api.models.contexts.user_with_credit import UserWithCredit
+from src.main.api.models.contexts.user_with_credit_role import UserWithAccount
+from src.main.api.models.contexts.user_with_two_account import UserWithTwoAccount
 from src.main.api.models.request_dto.deposit_request import DepositRequest
 from src.main.api.generators.model_generator import RandomModelGenerator
 from src.main.api.models.request_dto.create_user_request import CreateUserRequest
