@@ -2,6 +2,7 @@ import pytest
 
 from src.main.api.generators.model_generator import RandomModelGenerator
 from src.main.api.models.request_dto.create_user_request import CreateUserRequest
+from src.main.api.models.user_role import UserRole
 
 @pytest.mark.api
 class TestCreateUser:
@@ -20,7 +21,7 @@ class TestCreateUser:
         ["абв", "Ab", "Alnfkjdasaytrbfh", "Abv!"]
     )
     def test_create_user_invalid_username(self, username, api_manager):
-        create_user_request = CreateUserRequest(username=username, password="Pas!sw0rd", role="ROLE_USER")
+        create_user_request = CreateUserRequest(username=username, password="Pas!sw0rd", role=UserRole.USER)
 
         api_manager.admin_steps.create_invalid_user(create_user_request)
 
@@ -29,6 +30,6 @@ class TestCreateUser:
         ["Пас!св0рд", "Pas!sw0", "pas!sw0rd", "PAS!SW0RD", "Passw0rd", "Pas!sword"]
     )
     def test_create_user_invalid_password(self, password, api_manager):
-        create_user_request = CreateUserRequest(username="Max2141", password=password, role="ROLE_USER")
+        create_user_request = CreateUserRequest(username="Max2141", password=password, role=UserRole.USER)
 
         api_manager.admin_steps.create_invalid_user(create_user_request)

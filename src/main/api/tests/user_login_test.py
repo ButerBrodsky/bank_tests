@@ -1,5 +1,6 @@
 import pytest
 from src.main.api.models.request_dto.login_user_request import LoginUserRequest
+from src.main.api.models.user_role import UserRole
 
 @pytest.mark.api
 class TestUserLogin:
@@ -8,10 +9,10 @@ class TestUserLogin:
         response = api_manager.admin_steps.login_user(request)
 
         assert request.username == response.user.username
-        assert response.user.role == "ROLE_ADMIN"
+        assert response.user.role == UserRole.ADMIN
 
     def test_login_user(self, api_manager, user_request):
         response = api_manager.admin_steps.login_user(user_request)
 
         assert user_request.username == response.user.username
-        assert response.user.role == "ROLE_USER"
+        assert response.user.role == UserRole.USER

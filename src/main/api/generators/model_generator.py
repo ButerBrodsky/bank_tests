@@ -1,10 +1,13 @@
 import random
 import uuid
+from enum import Enum
 from typing import Any, Type, get_type_hints, get_origin, Annotated, get_args
 
 import rstr
 
 from src.main.api.generators.creation_rule import CreationRule
+from src.main.api.models.request_dto.create_user_request import CreateUserRequest
+from src.main.api.models.user_role import UserRole
 
 
 class RandomModelGenerator:
@@ -15,7 +18,7 @@ class RandomModelGenerator:
 
         for field_name, annotated_type in type_hints.items():
             rule = None
-            actual_type = annotated_type()
+            actual_type = annotated_type
 
             if get_origin(annotated_type) is Annotated:
                 actual_type, *annotations = get_args(annotated_type)
@@ -29,6 +32,11 @@ class RandomModelGenerator:
                 value = RandomModelGenerator._generate_value(actual_type)
 
             init_data[field_name] = value
+
+        # Default user role for generated CreateUserRequest instances:
+        # keep tests from creating admin accounts automatically.
+        if cls is CreateUserRequest and "role" in init_data:
+            init_data["role"] = UserRole.USER
 
         return cls(**init_data)
 
@@ -55,5 +63,10 @@ class RandomModelGenerator:
         elif field_type == list:
             return [str(uuid.uuid4())[:5]]
         elif isinstance(field_type, type):
+            if issubclass(field_type, Enum):
+                if hasattr(field_type, "USER"):
+                    return field_type.USER
+                return random.choice(list(field_type))
+
             return RandomModelGenerator.generate(field_type)
         return None
