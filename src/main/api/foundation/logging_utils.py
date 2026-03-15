@@ -1,5 +1,7 @@
 import functools
 import logging
+import os
+from enum import Enum
 from typing import Any
 
 from src.main.api.models.base_model import BaseModel
@@ -8,26 +10,87 @@ from src.main.api.models.base_model import BaseModel
 _logger = None
 
 
-def get_logger(name: str = "api") -> logging.Logger:
+class _ColorFormatter(logging.Formatter):
+    COLORS = {
+        "DEBUG": "\x1b[34m",
+        "INFO": "\x1b[32m",
+        "WARNING": "\x1b[33m",
+        "ERROR": "\x1b[31m",
+        "CRITICAL": "\x1b[35m",
+    }
+    REQUEST = "\x1b[34m"      # blue
+    RESPONSE = "\x1b[36m"     # cyan
+    RESET = "\x1b[0m"
+
+    def format(self, record: logging.LogRecord) -> str:
+        msg = super().format(record)
+
+        # differentiate request/response logs even at the same level
+        if record.levelname == "INFO":
+            if msg.startswith("API request"):
+                color = self.REQUEST
+            elif msg.startswith("API response"):
+                color = self.RESPONSE
+            else:
+                color = self.COLORS.get(record.levelname, "")
+        else:
+            color = self.COLORS.get(record.levelname, "")
+
+        return f"{color}{msg}{self.RESET}"
+
+
+def get_logger() -> logging.Logger:
     global _logger
     if _logger is None:
-        _logger = logging.getLogger(name)
+        _logger = logging.getLogger("api")
         handler = logging.StreamHandler()
-        handler.setFormatter(logging.Formatter("[%(asctime)s] %(levelname)s %(name)s: %(message)s"))
+        handler.setFormatter(_ColorFormatter("[%(asctime)s] %(levelname)s %(message)s"))
         _logger.addHandler(handler)
-        _logger.setLevel(logging.DEBUG)
+
+        # Default level is INFO, but allow override via env var (e.g. API_LOG_LEVEL=DEBUG)
+        level_name = os.getenv("API_LOG_LEVEL", "INFO").upper()
+        try:
+            level = getattr(logging, level_name)
+        except AttributeError:
+            level = logging.INFO
+        _logger.setLevel(level)
     return _logger
+
+
+def _truncate_long_string(value: str, max_len: int = 200) -> str:
+    if len(value) <= max_len:
+        return value
+    return value[: max_len // 2] + "..." + value[-max_len // 2 :]
+
+
+def _redact_token(value: str) -> str:
+    # Redact bearer tokens in Authorization headers (common bearer token format)
+    if isinstance(value, str) and value.startswith("Bearer "):
+        token = value[len("Bearer ") :]
+        if len(token) > 10:
+            return "Bearer " + token[:10] + "...REDACTED"
+        return "Bearer ...REDACTED"
+    return value
 
 
 def _to_json_serializable(obj: Any) -> Any:
     if isinstance(obj, BaseModel):
         return obj.model_dump(by_alias=True)
 
-    if isinstance(obj, (str, int, float, bool, type(None))):
+    if isinstance(obj, str):
+        return _truncate_long_string(_redact_token(obj))
+
+    if isinstance(obj, Enum):
+        return obj.value
+
+    if isinstance(obj, (int, float, bool, type(None))):
         return obj
 
     if isinstance(obj, dict):
-        return {k: _to_json_serializable(v) for k, v in obj.items()}
+        return {
+            k: _to_json_serializable(v) if k.lower() != "authorization" else _redact_token(str(v))
+            for k, v in obj.items()
+        }
 
     if isinstance(obj, list):
         return [_to_json_serializable(v) for v in obj]
@@ -38,13 +101,13 @@ def _to_json_serializable(obj: Any) -> Any:
         except Exception:
             pass
 
-    return str(obj)
+    return _truncate_long_string(str(obj))
 
 
 def logger(func):
     @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
-        logger = get_logger(self.__class__.__name__)
+        logger = get_logger()
 
         method = func.__name__.upper()
         url = None
@@ -62,7 +125,8 @@ def logger(func):
         if kwargs:
             request_info["kwargs"] = {k: _to_json_serializable(v) for k, v in kwargs.items()}
 
-        logger.debug("API request", extra={"request": request_info})
+        safe_request_info = _to_json_serializable(request_info)
+        logger.info("API request: %s", safe_request_info)
 
         response = func(self, *args, **kwargs)
 
@@ -75,7 +139,8 @@ def logger(func):
         except Exception:
             response_info["body"] = response.text if hasattr(response, "text") else None
 
-        logger.debug("API response", extra={"response": response_info})
+        safe_response_info = _to_json_serializable(response_info)
+        logger.info("API response: %s", safe_response_info)
         return response
 
     return wrapper
