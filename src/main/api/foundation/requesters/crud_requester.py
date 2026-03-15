@@ -1,7 +1,7 @@
 from typing import Optional
 
-import requests
-from requests import Response
+import httpx
+from httpx import Response
 
 from src.main.api.foundation.logging_utils import logger
 from src.main.api.foundation.http_requester import BaseApiClient
@@ -13,8 +13,8 @@ class CrudClient(BaseApiClient):
     def post(self, model: Optional[BaseModel]) -> Response:
         body = model.model_dump(by_alias=True) if model is not None else ""
         url = self.build_url()
-        response = requests.post(
-            url=url,
+        response = httpx.post(
+            url,
             headers=self.request_spec,
             json=body,
         )
@@ -24,8 +24,8 @@ class CrudClient(BaseApiClient):
     @logger
     def delete(self, user_id: int) -> Response:
         url = self.build_url(user_id)
-        response = requests.delete(
-            url=url,
+        response = httpx.delete(
+            url,
             headers=self.request_spec,
         )
         self.response_spec(response)
@@ -34,8 +34,8 @@ class CrudClient(BaseApiClient):
     @logger
     def get(self, path_id: int) -> Response:
         url = self.build_url(path_id)
-        response = requests.get(
-            url=url,
+        response = httpx.get(
+            url,
             headers=self.request_spec,
         )
         self.response_spec(response)

@@ -1,4 +1,4 @@
-import requests
+import httpx
 
 from src.main.api.configs.config import Config
 from src.main.api.foundation.endpoint import Endpoint
@@ -17,10 +17,10 @@ class RequestSpecs:
     @staticmethod
     def auth_headers(username: str, password: str):
         request = LoginUserRequest(username=username, password=password)
-        response = requests.post(
-            url=f"{Config().backend_url}{Endpoint.LOGIN_USER.value.url}",
+        response = httpx.post(
+            f"{Config().backend_url}{Endpoint.LOGIN_USER.value.url}",
             json=request.model_dump(),
-            headers=RequestSpecs.base_headers()
+            headers=RequestSpecs.base_headers(),
         )
         if response.status_code == 200:
             response_data = LoginUserResponse(**response.json())
