@@ -2,11 +2,10 @@ import random
 from enum import Enum
 from typing import Any, Type, get_type_hints, get_origin, Annotated, get_args
 
+import rstr
 from faker import Faker
 
 from src.main.api.generators.creation_rule import CreationRule
-from src.main.api.models.request_dto.create_user_request import CreateUserRequest
-from src.main.api.models.user_role import UserRole
 
 
 faker = Faker()
@@ -35,14 +34,12 @@ class RandomModelGenerator:
 
             init_data[field_name] = value
 
-        if cls is CreateUserRequest and "role" in init_data:
-            init_data["role"] = UserRole.USER
 
         return cls(**init_data)
 
     @staticmethod
     def _generate_from_regex(regex: str, field_type: type) -> Any:
-        generated = faker.regexify(regex)
+        generated = rstr.xeger(regex)
         if field_type == int:
             return int(generated)
         if field_type == float:
@@ -64,8 +61,6 @@ class RandomModelGenerator:
             return [faker.word()]
         elif isinstance(field_type, type):
             if issubclass(field_type, Enum):
-                if hasattr(field_type, "USER"):
-                    return field_type.USER
                 return random.choice(list(field_type))
 
             return RandomModelGenerator.generate(field_type)
