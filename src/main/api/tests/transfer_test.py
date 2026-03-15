@@ -1,12 +1,14 @@
 import allure
 import pytest
 
+from src.main.api.foundation.asserts.proxy import asserts
+
 
 @pytest.mark.api
 class TestTransfer:
     @allure.title("Успешный перевод между счетами")
     def test_transfer_success(self, api_manager, transfer_context_valid, transfer_request_valid,
-                              transfer_transaction_assert):
+                              get_last_transaction):
         response = api_manager.user_steps.transfer_deposit(
             transfer_context_valid.sender_user_request,
             transfer_request_valid
@@ -15,7 +17,13 @@ class TestTransfer:
         assert response.from_account_id_balance == transfer_context_valid.sender_account.balance - transfer_request_valid.amount
         assert response.from_account_id == transfer_context_valid.sender_account.id
         assert response.to_account_id == transfer_context_valid.receiver_account.id
-        transfer_transaction_assert()
+        txn = get_last_transaction(
+            transfer_context_valid.receiver_user_request,
+            transfer_context_valid.receiver_account.id
+        )
+        asserts.type_is(txn, "transfer_in")
+        asserts.amount_is(txn, transfer_request_valid.amount)
+        asserts.to_account_id_is(txn, transfer_context_valid.receiver_account.id)
 
     @allure.title("Успешный перевод между счетами одного пользователя")
     def test_transfer_between_user_accounts_success(self, api_manager, transfer_context_same_user_valid,

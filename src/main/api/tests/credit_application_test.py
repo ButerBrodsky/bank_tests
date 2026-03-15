@@ -1,6 +1,6 @@
 import allure
 import pytest
-
+from src.main.api.foundation.asserts.proxy import asserts
 
 @pytest.mark.api
 class TestCreditApplication:
@@ -12,10 +12,10 @@ class TestCreditApplication:
             credit_application_valid
         )
 
-        assert response.id == user_with_account_and_credit_role.user_account.id
-        assert response.amount == credit_application_valid.amount
-        assert response.term_months == credit_application_valid.term_months
-        assert response.balance == credit_application_valid.amount
+        asserts.id_is(response, user_with_account_and_credit_role.user_account.id)
+        asserts.amount_is(response, credit_application_valid.amount)
+        asserts.term_months_is(response, credit_application_valid.term_months)
+        asserts.balance_is(response, credit_application_valid.amount)
         credit_application_transaction_assert()
 
     @pytest.mark.parametrize("amount", [-1000, 1000, 15100])

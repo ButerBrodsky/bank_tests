@@ -68,6 +68,8 @@ def create_transfer_context(api_manager, make_user_request, make_user_account) -
             receiver_request = make_user_request()
 
         receiver_account = make_user_account(receiver_request)
-        return TransferContext(sender_request, sender_account, receiver_account)
+        ctx = TransferContext(sender_request, sender_account, receiver_account)
+        ctx.receiver_user_request = receiver_request
+        return ctx
 
     return create_transfer_context

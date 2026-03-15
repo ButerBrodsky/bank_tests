@@ -72,5 +72,8 @@ class AssertsProxy:
 
         return _call
 
+    def zero_balance(self, actual: Any):
+        return AssertionProxy(actual).balance_is(0)
+
 
 asserts = AssertsProxy()

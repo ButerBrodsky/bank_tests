@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-from src.main.api.foundation.asserts import Asserts
+from src.main.api.foundation.asserts.proxy import asserts
 
 
 @pytest.mark.api
@@ -10,8 +10,7 @@ class TestCreateAccount:
     @allure.title("Успешное создание счета")
     def test_create_account_success(self, api_manager, user_request):
         response = api_manager.user_steps.create_account(user_request)
-        balance = response.balance
-        Asserts.zero_balance(balance)
+        asserts.zero_balance(response)
 
     @allure.title("Успешное создание двух счетов")
     def test_create_two_accounts_success(self, api_manager, user_request):

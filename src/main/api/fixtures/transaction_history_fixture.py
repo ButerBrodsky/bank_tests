@@ -50,14 +50,9 @@ def transfer_transaction_assert(api_manager, user_with_credit, credit_repay_vali
 @pytest.fixture
 def get_last_transaction(api_manager):
     def get_last_transaction(user_request, user_account_id):
-        user_request = user_request
-        user_account_id = user_account_id
-
         transactions = api_manager.user_steps.transaction_history(
             user_request,
             user_account_id)
-
-        last_transaction = transactions.transactions[-1]
-        return last_transaction
+        return transactions.transactions[-1]
 
     return get_last_transaction

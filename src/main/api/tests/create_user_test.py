@@ -1,7 +1,7 @@
 import allure
 import pytest
 
-from src.main.api.foundation.asserts import Asserts
+from src.main.api.foundation.asserts.proxy import asserts
 from src.main.api.generators.model_generator import RandomModelGenerator
 from src.main.api.models.request_dto.create_user_request import CreateUserRequest
 from src.main.api.models.user_role import UserRole
@@ -20,7 +20,8 @@ class TestCreateUser:
     def test_create_user_valid(self, api_manager, user_request):
         user = api_manager.admin_steps.create_user(user_request)
 
-        Asserts.user(user).username_is(user_request.username).role_is(user_request.role)
+        asserts.username_is(user, user_request.username)
+        asserts.role_is(user, user_request.role)
 
     @pytest.mark.parametrize("username", wrong_usernames)
     @allure.title("Ошибка создания пользователя: неверное имя")
