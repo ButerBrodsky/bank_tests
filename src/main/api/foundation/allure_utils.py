@@ -49,10 +49,21 @@ def allure_attach(func):
         response = func(self, *args, **kwargs)
 
         try:
-            body = response.json()
-            allure.attach(json.dumps(body, indent=2), "Response", allure.attachment_type.JSON)
+            if isinstance(response, BaseModel):
+                body = response.model_dump()
+            elif hasattr(response, "json") and callable(response.json):
+                body = response.json()
+            else:
+                body = None
+
+            if body is not None:
+                allure.attach(json.dumps(body, indent=2), "Response", allure.attachment_type.JSON)
+            else:
+                raise ValueError("No JSON body")
         except Exception:
-            allure.attach(response.text or str(response.status_code), "Response", allure.attachment_type.TEXT)
+            text = getattr(response, "text", None)
+            status = getattr(response, "status_code", None)
+            allure.attach(text or str(status), "Response", allure.attachment_type.TEXT)
 
         return response
 
