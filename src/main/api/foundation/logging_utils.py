@@ -24,12 +24,13 @@ class _ColorFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         msg = super().format(record)
+        raw = record.getMessage()
 
         # differentiate request/response logs even at the same level
         if record.levelname == "INFO":
-            if msg.startswith("API request"):
+            if raw.startswith("API request"):
                 color = self.REQUEST
-            elif msg.startswith("API response"):
+            elif raw.startswith("API response"):
                 color = self.RESPONSE
             else:
                 color = self.COLORS.get(record.levelname, "")
@@ -44,7 +45,11 @@ def get_logger() -> logging.Logger:
     if _logger is None:
         _logger = logging.getLogger("api")
         handler = logging.StreamHandler()
-        handler.setFormatter(_ColorFormatter("[%(asctime)s] %(levelname)s %(message)s"))
+
+        use_color = os.getenv("API_LOG_COLOR", "1") != "0"
+        fmt = "[%(asctime)s] %(levelname)s %(message)s"
+        handler.setFormatter(_ColorFormatter(fmt) if use_color else logging.Formatter(fmt))
+
         _logger.addHandler(handler)
 
         # Default level is INFO, but allow override via env var (e.g. API_LOG_LEVEL=DEBUG)
