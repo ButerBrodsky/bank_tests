@@ -1,6 +1,7 @@
 import allure
 import pytest
 
+from src.main.api.foundation.asserts import Asserts
 from src.main.api.generators.model_generator import RandomModelGenerator
 from src.main.api.models.request_dto.create_user_request import CreateUserRequest
 from src.main.api.models.user_role import UserRole
@@ -13,10 +14,9 @@ class TestCreateUser:
     )
     @allure.title("Успешное создание пользователя")
     def test_create_user_valid(self, api_manager, user_request):
-        response = api_manager.admin_steps.create_user(user_request)
+        user = api_manager.admin_steps.create_user(user_request)
 
-        assert user_request.username == response.username
-        assert user_request.role == response.role
+        Asserts.user(user).username_is(user_request.username).role_is(user_request.role)
 
     @pytest.mark.parametrize(
         "username",
