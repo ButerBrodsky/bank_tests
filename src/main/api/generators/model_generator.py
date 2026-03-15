@@ -1,13 +1,15 @@
 import random
-import uuid
 from enum import Enum
 from typing import Any, Type, get_type_hints, get_origin, Annotated, get_args
 
-import rstr
+from faker import Faker
 
 from src.main.api.generators.creation_rule import CreationRule
 from src.main.api.models.request_dto.create_user_request import CreateUserRequest
 from src.main.api.models.user_role import UserRole
+
+
+faker = Faker()
 
 
 class RandomModelGenerator:
@@ -32,6 +34,7 @@ class RandomModelGenerator:
                 value = RandomModelGenerator._generate_value(actual_type)
 
             init_data[field_name] = value
+
         if cls is CreateUserRequest and "role" in init_data:
             init_data["role"] = UserRole.USER
 
@@ -39,7 +42,7 @@ class RandomModelGenerator:
 
     @staticmethod
     def _generate_from_regex(regex: str, field_type: type) -> Any:
-        generated = rstr.xeger(regex)
+        generated = faker.regexify(regex)
         if field_type == int:
             return int(generated)
         if field_type == float:
@@ -50,15 +53,15 @@ class RandomModelGenerator:
     @staticmethod
     def _generate_value(field_type: type) -> Any:
         if field_type == str:
-            return str(uuid.uuid4())[:8]
+            return faker.word()
         elif field_type == int:
-            return random.randint(1, 9999)
+            return faker.random_int(1, 9999)
         elif field_type == float:
-            return round(random.uniform(1, 100), 2)
+            return round(faker.pyfloat(2, 1, 1, 100), 2)
         elif field_type == bool:
-            return random.choice([True, False])
+            return faker.boolean()
         elif field_type == list:
-            return [str(uuid.uuid4())[:5]]
+            return [faker.word()]
         elif isinstance(field_type, type):
             if issubclass(field_type, Enum):
                 if hasattr(field_type, "USER"):
