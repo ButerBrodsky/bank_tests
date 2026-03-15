@@ -5,11 +5,11 @@ import allure
 
 from requests import Response
 
-from src.main.api.foundation.http_requester import HTTPRequester
+from src.main.api.foundation.http_requester import BaseApiClient
 from src.main.api.models.base_model import BaseModel
 
 
-class CrudRequester(HTTPRequester):
+class CrudClient(BaseApiClient):
     def post(self, model: Optional[BaseModel]) -> Response:
         body = model.model_dump(by_alias=True) if model is not None else ""
         url = self.build_url()
