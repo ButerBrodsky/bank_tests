@@ -1,7 +1,7 @@
-from src.main.api.fixtures.api_fixture import *
-from src.main.api.fixtures.object_fixture import *
-from src.main.api.fixtures.user_fixture import *
-from src.main.api.fixtures.credit_fixture import *
-from src.main.api.fixtures.transfer_fixture import *
-from src.main.api.fixtures.deposit_fixture import *
-from src.main.api.fixtures.transaction_history_fixture import *
+from src.main.api.fixtures.api_fixture import *  # noqa: F403
+from src.main.api.fixtures.object_fixture import *  # noqa: F403
+from src.main.api.fixtures.user_fixture import *  # noqa: F403
+from src.main.api.fixtures.credit_fixture import *  # noqa: F403
+from src.main.api.fixtures.transfer_fixture import *  # noqa: F403
+from src.main.api.fixtures.deposit_fixture import *  # noqa: F403
+from src.main.api.fixtures.transaction_history_fixture import *  # noqa: F403

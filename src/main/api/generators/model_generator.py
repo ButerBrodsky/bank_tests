@@ -40,28 +40,26 @@ class RandomModelGenerator:
     @staticmethod
     def _generate_from_regex(regex: str, field_type: type) -> Any:
         generated = rstr.xeger(regex)
-        if field_type == int:
+        if field_type is int:
             return int(generated)
-        if field_type == float:
+        if field_type is float:
             return float(generated)
-
         return generated
 
     @staticmethod
     def _generate_value(field_type: type) -> Any:
-        if field_type == str:
+        if field_type is str:
             return faker.word()
-        elif field_type == int:
+        elif field_type is int:
             return faker.random_int(1, 9999)
-        elif field_type == float:
+        elif field_type is float:
             return round(faker.pyfloat(2, 1, 1, 100), 2)
-        elif field_type == bool:
+        elif field_type is bool:
             return faker.boolean()
-        elif field_type == list:
+        elif field_type is list:
             return [faker.word()]
         elif isinstance(field_type, type):
             if issubclass(field_type, Enum):
                 return random.choice(list(field_type))
-
             return RandomModelGenerator.generate(field_type)
         return None
