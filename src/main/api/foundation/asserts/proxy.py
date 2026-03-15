@@ -8,72 +8,42 @@ from src.main.api.foundation.asserts.transaction import TransactionAssertion
 from src.main.api.foundation.asserts.user import UserAssertion
 
 
-class AssertionProxy:
-    def __init__(self, actual: Any, kind: str | None = None):
-        self._actual = actual
-        self._delegate = self._resolve_delegate(actual, kind)
-
-    def _resolve_delegate(self, actual: Any, kind: str | None = None):
-        if kind:
-            kind = kind.lower().strip()
-            if kind in ("transaction", "txn"):
-                return TransactionAssertion(actual)
-            if kind in ("user", "usr"):
-                return UserAssertion(actual)
-            if kind in ("account", "acc"):
-                return AccountAssertion(actual)
-            if kind in ("credit", "credit_application", "creditapp"):
-                return CreditApplicationAssertion(actual)
-
-            raise TypeError(f"Unknown assertion kind: {kind}")
-
-        if hasattr(actual, "term_months") and hasattr(actual, "balance"):
-            return CreditApplicationAssertion(actual)
-
-        if hasattr(actual, "type") and hasattr(actual, "amount") and hasattr(actual, "to_account_id"):
-            return TransactionAssertion(actual)
-
-        if hasattr(actual, "username") and hasattr(actual, "role"):
-            return UserAssertion(actual)
-
-        if hasattr(actual, "balance"):
-            return AccountAssertion(actual)
-
-        raise TypeError(
-            f"Unable to map object to an assertion helper: {type(actual).__name__}"
-        )
-
-    def __getattr__(self, item: str):
-        return getattr(self._delegate, item)
-
-
 class Asserts:
     @staticmethod
-    def user(response: object) -> UserAssertion:
-        return UserAssertion(response)
+    def type_is(transaction: object, txn_type: str):
+        return TransactionAssertion(transaction).type_is(txn_type)
 
     @staticmethod
-    def credit_application(response: object) -> CreditApplicationAssertion:
-        return CreditApplicationAssertion(response)
+    def amount_is(transaction: object, amount: int):
+        return TransactionAssertion(transaction).amount_is(amount)
 
     @staticmethod
-    def transaction(transaction: object) -> TransactionAssertion:
-        return TransactionAssertion(transaction)
+    def to_account_id_is(transaction: object, account_id: int):
+        return TransactionAssertion(transaction).to_account_id_is(account_id)
 
     @staticmethod
-    def account(account: object) -> AccountAssertion:
-        return AccountAssertion(account)
+    def username_is(user: object, username: str):
+        return UserAssertion(user).username_is(username)
+
+    @staticmethod
+    def role_is(user: object, role: object):
+        return UserAssertion(user).role_is(role)
+
+    @staticmethod
+    def balance_is(account: object, balance: int):
+        return AccountAssertion(account).balance_is(balance)
+
+    @staticmethod
+    def zero_balance(account: object):
+        return AccountAssertion(account).balance_is(0)
+
+    @staticmethod
+    def id_is(response: object, id_value: int):
+        return CreditApplicationAssertion(response).id_is(id_value)
+
+    @staticmethod
+    def term_months_is(response: object, term_months: int):
+        return CreditApplicationAssertion(response).term_months_is(term_months)
 
 
-class AssertsProxy:
-    def __getattr__(self, name: str):
-        def _call(actual: Any, *args: Any, **kwargs: Any):
-            return getattr(AssertionProxy(actual), name)(*args, **kwargs)
-
-        return _call
-
-    def zero_balance(self, actual: Any):
-        return AssertionProxy(actual).balance_is(0)
-
-
-asserts = AssertsProxy()
+asserts = Asserts()
