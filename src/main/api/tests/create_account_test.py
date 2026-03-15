@@ -1,9 +1,7 @@
 import allure
 import pytest
 
-
-def assert_zero_balance(balance: int) -> None:
-    assert balance == 0
+from src.main.api.foundation.asserts import Asserts
 
 
 @pytest.mark.api
@@ -13,7 +11,7 @@ class TestCreateAccount:
     def test_create_account_success(self, api_manager, user_request):
         response = api_manager.user_steps.create_account(user_request)
         balance = response.balance
-        assert_zero_balance(balance)
+        Asserts.zero_balance(balance)
 
     @allure.title("Успешное создание двух счетов")
     def test_create_two_accounts_success(self, api_manager, user_request):
