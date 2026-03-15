@@ -17,10 +17,6 @@ class ValidatedCrudClient(BaseApiClient):
 
     def post(self, model: Optional[BaseModel] = None) -> BaseModel:
         response = self.crud_client.post(model)
-
-        with allure.step(f"POST {self.build_url()} and Validated Model"):
-            allure.attach(f"Validated Model response: {self.endpoint.value.response_model.__name__}")
-
         return self.endpoint.value.response_model.model_validate(response.json())
 
     def delete(self, user_id: int) -> BaseModel:
@@ -29,8 +25,4 @@ class ValidatedCrudClient(BaseApiClient):
 
     def get(self, path_id: int) -> BaseModel:
         response = self.crud_client.get(path_id)
-
-        with allure.step(f"GET {self.build_url(path_id)} and Validated Model"):
-            allure.attach(f"Validated Model response: {self.endpoint.value.response_model.__name__}")
-
         return self.endpoint.value.response_model.model_validate(response.json())
