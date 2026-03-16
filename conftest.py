@@ -5,3 +5,4 @@ from src.main.api.fixtures.credit_fixture import *  # noqa: F403
 from src.main.api.fixtures.transfer_fixture import *  # noqa: F403
 from src.main.api.fixtures.deposit_fixture import *  # noqa: F403
 from src.main.api.fixtures.transaction_history_fixture import *  # noqa: F403
+from src.main.api.fixtures.db_fixture import * # noqa: F403

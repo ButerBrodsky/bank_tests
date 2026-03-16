@@ -28,3 +28,7 @@ class Config:
     @property
     def backend_url(self) -> str | None:
         return self._dictionary.get("backendUrl")
+
+    @property
+    def db_url(self) -> str | None:
+        return self._dictionary.get("dataBaseUrl")
