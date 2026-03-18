@@ -20,8 +20,8 @@ def deposit_request_with_amount(user_with_account, create_deposit_request, amoun
 
 
 @pytest.fixture
-def deposit_request_invalid_account(user_with_account, create_deposit_request) -> DepositRequest:
-    account_id = user_with_account.user_account.id + 10_000_000
+def deposit_request_invalid_account(create_deposit_request, invalid_account_id) -> DepositRequest:
+    account_id = invalid_account_id
 
     return create_deposit_request(account_id, 1000)
 

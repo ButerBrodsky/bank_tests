@@ -41,9 +41,9 @@ def transfer_request_same_user_valid(transfer_context_same_user_valid, create_tr
 
 
 @pytest.fixture
-def transfer_request_invalid_account(transfer_context_valid, create_transfer_request):
+def transfer_request_invalid_account(transfer_context_valid, create_transfer_request, invalid_account_id):
     sender_account_id = transfer_context_valid.sender_account.id
-    receiver_account_id = transfer_context_valid.receiver_account.id + + 10_000_000
+    receiver_account_id = invalid_account_id
 
     return create_transfer_request(sender_account_id, receiver_account_id, 1000)
 
