@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from http import HTTPStatus
 from typing import Callable, Type
 
 import httpx
@@ -22,7 +23,7 @@ class ApiResponse:
         return self
 
     def ok(self) -> "ApiResponse":
-        if not (200 <= self.response.status_code < 300):
+        if not HTTPStatus.OK <= self.response.status_code < HTTPStatus.MULTIPLE_CHOICES:
             raise AssertionError(
                 f"Request failed: {self.response.status_code}\n"
                 f"Response: {self.response.text}\n"

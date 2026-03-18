@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 import httpx
 
 from src.main.api.configs.config import Config
@@ -22,7 +24,7 @@ class RequestSpecs:
             json=request.model_dump(),
             headers=RequestSpecs.base_headers(),
         )
-        if response.status_code == 200:
+        if response.status_code == HTTPStatus.OK:
             response_data = LoginUserResponse(**response.json())
             headers = RequestSpecs.base_headers()
             headers["Authorization"] = f"Bearer {response_data.token}"
