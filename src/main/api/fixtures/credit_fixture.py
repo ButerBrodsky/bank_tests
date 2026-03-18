@@ -32,19 +32,20 @@ def credit_application_with_term_months(user_with_account_and_credit_role, creat
 
 @pytest.fixture
 def credit_application_with_invalid_account(user_with_account_and_credit_role,
-                                            create_credit_application_request) -> CreditApplicationRequest:
-    user_account_id = user_with_account_and_credit_role.user_account.id + 10_000_000
+                                            create_credit_application_request,
+                                            invalid_account_id) -> CreditApplicationRequest:
+    user_account_id = invalid_account_id
 
     return create_credit_application_request(user_account_id, 5000, 12)
 
 
 @pytest.fixture
 def credit_repay_valid(user_with_credit, create_credit_repay_request) -> CreditRepayRequest:
-    user_account_id = user_with_credit.user_account.id
-    credit_id = user_with_credit.credit.credit_id
-    amount = user_with_credit.credit.amount
-
-    return create_credit_repay_request(user_account_id, credit_id, amount)
+    return create_credit_repay_request(
+        user_with_credit.user_account.id,
+        user_with_credit.credit.credit_id,
+        user_with_credit.credit.amount,
+    )
 
 
 @pytest.fixture
