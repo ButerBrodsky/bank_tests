@@ -1,6 +1,8 @@
 import allure
-from src.main.ui.pages.checkout_page import CheckoutPage
 from playwright.sync_api import Page
+
+from src.main.ui.pages.checkout_page import CheckoutPage
+from src.main.ui.utils.allure_attach import with_screenshot
 
 
 class CheckoutSteps:
@@ -8,11 +10,13 @@ class CheckoutSteps:
         self.page = page
         self.checkout = CheckoutPage(page)
 
+    @with_screenshot
     @allure.step("Начинаем Checkout: {first_name} {last_name}, {postal_code}")
     def start_checkout(self, first_name: str, last_name: str, postal_code: str):
         self.checkout.start_checkout(first_name, last_name, postal_code)
         return self
 
+    @with_screenshot
     @allure.step("Завершаем Checkout")
     def finish_checkout(self):
         self.checkout.finish_checkout()

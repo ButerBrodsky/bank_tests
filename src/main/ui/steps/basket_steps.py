@@ -1,6 +1,8 @@
 import allure
-from src.main.ui.pages.basket_page import BasketPage
 from playwright.sync_api import Page
+
+from src.main.ui.pages.basket_page import BasketPage
+from src.main.ui.utils.allure_attach import with_screenshot
 
 
 class BasketSteps:
@@ -8,6 +10,7 @@ class BasketSteps:
         self.page = page
         self.basket = BasketPage(page)
 
+    @with_screenshot
     @allure.step("Открываем корзину")
     def open_cart(self):
         self.basket.open_cart()
@@ -23,11 +26,13 @@ class BasketSteps:
         self.basket.expect_item_not_in_cart(product_name)
         return self
 
+    @with_screenshot
     @allure.step("Удаляем товар из корзины: {product_name}")
     def remove_item(self, product_name: str):
         self.basket.remove_item(product_name)
         return self
 
+    @with_screenshot
     @allure.step("Переходим к Checkout")
     def checkout(self):
         self.basket.checkout()

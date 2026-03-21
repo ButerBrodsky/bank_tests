@@ -1,6 +1,8 @@
 import allure
-from src.main.ui.pages.catalog_page import CatalogPage
 from playwright.sync_api import Page, expect
+
+from src.main.ui.pages.catalog_page import CatalogPage
+from src.main.ui.utils.allure_attach import with_screenshot
 
 
 class CatalogSteps:
@@ -8,17 +10,20 @@ class CatalogSteps:
         self.page = page
         self.catalog = CatalogPage(page)
 
+    @with_screenshot
     @allure.step("Логинимся пользователем {username}")
     def login(self, username: str, password: str):
         self.catalog.login(username, password)
         return self
 
+    @with_screenshot
     @allure.step("Добавляем товар в корзину: {product_name}")
     def add_to_cart(self, product_name: str):
         button = self.catalog.add_to_cart(product_name)
         expect(button).to_have_text("Remove")
         return self
 
+    @with_screenshot
     @allure.step("Удаляем товар из корзины: {product_name}")
     def remove_from_cart(self, product_name: str):
         button = self.catalog.remove_from_cart(product_name)
@@ -50,6 +55,7 @@ class CatalogSteps:
     def open_product_details(self, product_name: str):
         return self.catalog.open_product_details(product_name)
 
+    @with_screenshot
     @allure.step("Выполняем логаут")
     def logout(self):
         self.catalog.logout()
