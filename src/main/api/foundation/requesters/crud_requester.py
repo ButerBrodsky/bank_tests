@@ -1,0 +1,42 @@
+from typing import Optional
+
+import httpx
+from httpx import Response
+
+from src.main.api.foundation.logging_utils import logger
+from src.main.api.foundation.http_requester import BaseApiClient
+from src.main.api.models.base_model import BaseModel
+
+
+class CrudClient(BaseApiClient):
+    @logger
+    def post(self, model: Optional[BaseModel]) -> Response:
+        body = model.model_dump(by_alias=True) if model is not None else ""
+        url = self.build_url()
+        response = httpx.post(
+            url,
+            headers=self.request_spec,
+            json=body,
+        )
+        self.response_spec(response)
+        return response
+
+    @logger
+    def delete(self, user_id: int) -> Response:
+        url = self.build_url(user_id)
+        response = httpx.delete(
+            url,
+            headers=self.request_spec,
+        )
+        self.response_spec(response)
+        return response
+
+    @logger
+    def get(self, path_id: int) -> Response:
+        url = self.build_url(path_id)
+        response = httpx.get(
+            url,
+            headers=self.request_spec,
+        )
+        self.response_spec(response)
+        return response
