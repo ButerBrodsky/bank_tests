@@ -46,4 +46,4 @@ class TestCreateUser:
         api_manager.admin_steps.create_invalid_user(create_user_request)
 
         user_from_db = User.get_user_by_username(db_session, "ButerBrodsky0")
-        assert user_from_db is None, f"Пользователь с именем ButerBrodsky0 был создан, хотя пароль не соответствует требованиям"
+        assert user_from_db is None, "Пользователь с именем ButerBrodsky0 был создан, хотя пароль не соответствует требованиям"

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import Any
 
 from src.main.api.foundation.asserts.account import AccountAssertion
 from src.main.api.foundation.asserts.credit_application import CreditApplicationAssertion
